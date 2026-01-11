@@ -1,30 +1,36 @@
 import { GradientText } from "@/components/ui/gradient-text";
+import { AuroraBackground } from "@/components/aceternity/aurora-background";
+import { FileGrid } from "@/components/files/file-grid";
+import { UploadZone } from "@/components/files/upload-zone";
+import { mockFiles, mockFolders } from "@/lib/mock-data";
 import { FileText, Folder, Tag, Clock } from "lucide-react";
 
 /**
- * Dashboard home page with welcome message and quick stats
- * Uses mock data for file counts
+ * Dashboard home page with welcome message, stats, and file grid
+ * Uses mock data for demonstration
  */
 export default function DashboardPage() {
-  // Mock stats data
+  // Stats computed from mock data
   const stats = [
-    { label: "Total Files", value: "128", icon: FileText },
-    { label: "Folders", value: "12", icon: Folder },
+    { label: "Total Files", value: String(mockFiles.length), icon: FileText },
+    { label: "Folders", value: String(mockFolders.length), icon: Folder },
     { label: "Tags", value: "8", icon: Tag },
-    { label: "Recent", value: "24", icon: Clock },
+    { label: "Recent", value: "3", icon: Clock },
   ];
 
   return (
     <div className="space-y-8">
-      {/* Welcome section */}
-      <div>
-        <h1 className="text-3xl font-bold">
-          <GradientText>My Vault</GradientText>
-        </h1>
-        <p className="mt-2 text-muted-foreground">
-          Welcome to your personal document vault
-        </p>
-      </div>
+      {/* Welcome section with Aurora effect */}
+      <AuroraBackground className="rounded-xl -mx-6 -mt-6 mb-0 p-6 min-h-[180px]">
+        <div>
+          <h1 className="text-3xl font-bold">
+            <GradientText>My Vault</GradientText>
+          </h1>
+          <p className="mt-2 text-slate-400">
+            {mockFiles.length} files in your vault
+          </p>
+        </div>
+      </AuroraBackground>
 
       {/* Stats grid */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -46,11 +52,13 @@ export default function DashboardPage() {
         ))}
       </div>
 
-      {/* Placeholder for file grid - Phase 4 */}
-      <div className="glass rounded-xl p-8 text-center">
-        <p className="text-muted-foreground">
-          File grid will be implemented in Phase 4
-        </p>
+      {/* Upload zone */}
+      <UploadZone />
+
+      {/* Recent files section */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-semibold">Recent Files</h2>
+        <FileGrid files={mockFiles} />
       </div>
     </div>
   );

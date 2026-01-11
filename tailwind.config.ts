@@ -46,6 +46,10 @@ const config: Config = {
         "fade-in": "fade-in 0.5s ease-out",
         // Slide up animation
         "slide-up": "slide-up 0.5s ease-out",
+        // Aurora background effect
+        aurora: "aurora 60s linear infinite",
+        // Gradient border animation
+        "gradient-x": "gradient-x 3s ease infinite",
       },
       keyframes: {
         shimmer: {
@@ -63,6 +67,14 @@ const config: Config = {
         "slide-up": {
           "0%": { opacity: "0", transform: "translateY(10px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        aurora: {
+          from: { backgroundPosition: "50% 50%, 50% 50%" },
+          to: { backgroundPosition: "350% 50%, 350% 50%" },
+        },
+        "gradient-x": {
+          "0%, 100%": { backgroundPosition: "0% 50%" },
+          "50%": { backgroundPosition: "100% 50%" },
         },
       },
       boxShadow: {

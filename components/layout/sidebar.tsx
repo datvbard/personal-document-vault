@@ -6,6 +6,7 @@ import { Home, FileText, Folder, Tag, ChevronLeft } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { MobileNav } from "./mobile-nav";
 
 const navItems = [
   { href: "/dashboard", icon: Home, label: "Dashboard" },
@@ -80,8 +81,8 @@ export function Sidebar({ open, onToggle }: SidebarProps) {
         </ScrollArea>
       </aside>
 
-      {/* Mobile sidebar overlay - simplified for Phase 3 */}
-      {/* Full drawer implementation deferred to Phase 6 Mobile Optimization */}
+      {/* Mobile navigation drawer */}
+      <MobileNav open={open} onClose={onToggle} />
     </>
   );
 }
