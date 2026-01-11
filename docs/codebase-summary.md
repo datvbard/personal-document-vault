@@ -182,5 +182,109 @@ vault-400: #2dd4bf  vault-900: #134e4a
 
 ---
 
+## Phase 3: Layout Components
+
+Complete implementation of responsive layout structure with sidebar, header, and app shell with accessibility features.
+
+### Layout Architecture
+
+**AppShell** (`components/layout/app-shell.tsx`)
+- Main application wrapper managing sidebar/header/content
+- Client component with state for sidebar collapse toggle
+- Responsive layout: full width on mobile, sidebar + content on desktop
+- Smooth transitions (300ms) on sidebar collapse
+- Dark background with proper spacing
+
+**Sidebar** (`components/layout/sidebar.tsx`)
+- Collapsible navigation sidebar (desktop only)
+- Responsive widths: w-64 (expanded), w-16 (collapsed)
+- Navigation items: Dashboard, All Files, Folders, Tags
+- Active route highlighting via `usePathname()`
+- Icons from Lucide React with smooth transitions
+- ScrollArea for long navigation lists
+- Accessibility: `aria-label`, `aria-current="page"` for active link
+- Glass effect background with border
+
+**Header** (`components/layout/header.tsx`)
+- Sticky top header with glass background
+- Menu button for mobile sidebar toggle
+- Search command trigger with ⌘K shortcut indicator
+- Responsive: full search bar on desktop (sm+), icon-only on mobile
+- Accessibility: `aria-label` for buttons
+
+**SearchCommand** (`components/layout/search-command.tsx`)
+- Command palette dialog (via shadcn Command component)
+- ⌘K / Ctrl+K keyboard shortcut to open
+- Mock search results: Recent Files, Folders, Tags groups
+- CommandDialog, CommandInput, CommandList, CommandGroup, CommandItem
+- Supports keyboard navigation and filtering
+
+### Dashboard Pages
+
+**Dashboard Layout** (`app/dashboard/layout.tsx`)
+- Wraps dashboard routes with AppShell
+- Provides consistent navigation structure across all dashboard pages
+
+**Dashboard Page** (`app/dashboard/page.tsx`)
+- Welcome message with gradient text
+- Stats grid (4 columns on lg, 2 on md, 1 on mobile)
+- Icons: FileText, Folder, Tag, Clock
+- Mock data: Total Files (128), Folders (12), Tags (8), Recent (24)
+- Glass cards with glow effects (primary by default, cyan on hover)
+- Placeholder for Phase 4 file grid
+
+### New shadcn/ui Components
+
+| Component | Path | Purpose |
+|-----------|------|---------|
+| command | `components/ui/command.tsx` | Command palette/search dialog |
+| scroll-area | `components/ui/scroll-area.tsx` | Scrollable content with styling |
+| separator | `components/ui/separator.tsx` | Divider line component |
+| dialog | `components/ui/dialog.tsx` | Modal dialog base |
+| tooltip | `components/ui/tooltip.tsx` | Hover tooltips |
+
+### Accessibility Improvements
+
+- Semantic nav with `aria-label="Main navigation"`
+- Active link marked with `aria-current="page"`
+- All buttons have descriptive `aria-label` attributes
+- Keyboard navigation support (⌘K for search)
+- Proper heading hierarchy
+- Color contrast meets WCAG AA standards
+
+### Project Structure Update
+
+```
+demo7/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   └── dashboard/
+│       ├── layout.tsx        # Dashboard layout wrapper (NEW)
+│       └── page.tsx          # Dashboard home page (NEW)
+├── components/
+│   ├── layout/               # NEW
+│   │   ├── app-shell.tsx     # Main layout wrapper
+│   │   ├── sidebar.tsx       # Navigation sidebar
+│   │   ├── header.tsx        # Top header with search
+│   │   └── search-command.tsx # Command palette
+│   └── ui/
+│       ├── button.tsx
+│       ├── gradient-text.tsx
+│       ├── command.tsx       # NEW
+│       ├── dialog.tsx        # NEW
+│       ├── scroll-area.tsx   # NEW
+│       ├── separator.tsx     # NEW
+│       └── tooltip.tsx       # NEW
+├── lib/
+│   └── utils.ts
+├── tailwind.config.ts
+├── next.config.ts
+├── tsconfig.json
+└── package.json
+```
+
+---
+
 **Last Updated**: 2026-01-11
-**Phase**: 2 - Theme & Design System
+**Phase**: 3 - Layout Components
